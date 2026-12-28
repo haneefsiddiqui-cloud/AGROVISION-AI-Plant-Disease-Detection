@@ -14,8 +14,9 @@ photo -> blur check -> plant model -> confidence gate -> crop disease model -> a
 - Streamlit app with report download and consent-based history saving
 
 ## Dataset
-A balanced subset of the public PlantVillage dataset
-14 plants, 38 classes, 150 images per class in each of three versions (17,100 JPG files).
+A balanced subset of the public PlantVillage dataset: 14 plants, 38 classes, 150 images per class in each of three versions (17,100 JPG files). Training uses the **color** images only.
+
+**Download the color images:** [Part 1](color_part01.zip) · [Part 2](color_part02.zip) · [Part 3](color_part03.zip) · [Part 4](color_part04.zip) · [Part 5](color_part05.zip)14 plants, 38 classes, 150 images per class in each of three versions (17,100 JPG files).
 Training uses the **color** images only.
 
 | Item | Color images |
