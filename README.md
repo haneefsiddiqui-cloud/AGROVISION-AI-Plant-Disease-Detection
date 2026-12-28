@@ -69,8 +69,7 @@ tests/        unit tests (run: python -m pytest)
 ## Results
 Models have not been trained yet. Results will be added from `reports/comparison.csv`.
 
-## Limitations
-- Five plants have only one class, so the app identifies them but gives no diagnosis.
+
 - Plants have unequal image totals (Tomato 1,500, Blueberry 150), which may bias plant identification.
 - Unknown plants are caught only by a confidence threshold, which can fail.
 - The split groups images by visual hash and does not guarantee leaf-level separation.
