@@ -14,7 +14,7 @@ photo -> blur check -> plant model -> confidence gate -> crop disease model -> a
 - Streamlit app with report download and consent-based history saving
 
 ## Dataset
-A balanced subset of [PlantVillage](https://github.com/spMohanty/PlantVillage-Dataset):
+A balanced subset of the public PlantVillage dataset
 14 plants, 38 classes, 150 images per class in each of three versions (17,100 JPG files).
 Training uses the **color** images only.
 
