@@ -66,3 +66,17 @@ AI & Data Science | Machine Learning | Generative AI | Python
 ---
 
 ⭐ If you find this project useful, consider giving it a star!
+
+## 📂 Project Structure
+
+AGROVISION-AI/
+│
+├── README.md
+├── dataset/
+├── notebooks/
+│   └── plant_disease_detection.ipynb
+├── models/
+│   └── trained_model.h5
+├── images/
+├── requirements.txt
+└── app.py
