@@ -40,8 +40,11 @@ python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
-Unzip `data.zip` into `data/PlantVillage-Dataset/`, so that images are in
-`data/PlantVillage-Dataset/raw/color/<class>/`. The data is not stored in this repository.
+The dataset is stored as zip parts. After installing, unpack them with:
+```bash
+python extract_data.py
+```
+Images are placed in `data/PlantVillage-Dataset/raw/`.
 
 ## Train and run
 ```bash
@@ -73,3 +76,5 @@ Models have not been trained yet. Results will be added from `reports/comparison
 - The split groups images by visual hash and does not guarantee leaf-level separation.
 - Images are mostly lab-style, so accuracy on field photos will likely be lower.
 
+## Disclaimer
+An image-based prediction is not a substitute for professional agricultural diagnosis.
