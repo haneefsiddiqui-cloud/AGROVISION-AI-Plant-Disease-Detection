@@ -67,8 +67,7 @@ tests/            unit tests (run: python -m pytest)
 ## Results
 Models have not been trained yet. Results will be added after training.
 
-## Limitations
-- Five plants have only one class, so the app identifies them but gives no diagnosis.
+
 - Plants have unequal image totals, which may bias plant identification.
 - Unknown plants are caught only by a confidence threshold, which can fail.
 - The split does not guarantee leaf-level separation.
