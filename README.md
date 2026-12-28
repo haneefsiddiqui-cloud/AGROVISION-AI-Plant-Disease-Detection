@@ -1,82 +1,41 @@
-# 🌱 AGROVISION AI – Intelligent Plant Disease Detection & Agricultural Advisor
+# AgroVision AI
 
-## 📌 Project Overview
+Plant identification, crop-specific disease diagnosis and farmer guidance from a leaf photo.
 
-AGROVISION AI is an AI-powered agricultural assistance platform designed to identify plants, detect plant diseases from leaf images, and provide intelligent agricultural recommendations to farmers.
+```
+photo -> blur check -> plant model -> confidence gate -> crop disease model -> advisor
+```
 
-The system uses Machine Learning, Deep Learning, and Computer Vision to analyze plant leaf images and help farmers understand plant health conditions.
+## Setup
+```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+git clone --depth 1 https://github.com/spMohanty/PlantVillage-Dataset data/PlantVillage-Dataset
+```
 
-## 🎯 Key Features
+## Train and run
+```bash
+python -m agrovision.data --per-class 500   # EDA, cleaning, subset, split
+python -m agrovision.train --task plant
+python -m agrovision.train --task crops
+for a in mobilenet_v3 efficientnet_b0 resnet50; do
+  python -m agrovision.train --task benchmark --arch $a
+done
+python -m agrovision.compare
+streamlit run app.py
+```
+A GPU is strongly recommended (Google Colab works). For AI advice, copy `.env.example`
+to `.env` and add your API key. Without a key, built-in general guidance is used.
 
-- 🌿 Plant Identification
-- 🔍 Plant Disease Detection
-- 🤖 AI-Powered Agricultural Advisor
-- 📊 Disease Prediction and Confidence Scores
-- 💡 Treatment and Prevention Recommendations
-- 📷 Leaf Image Upload and Analysis
+## Results
+Not yet measured. Add your own numbers from `reports/comparison.csv`.
 
-## 🛠️ Technologies Used
+## Limitations
+- Blueberry, Orange, Raspberry, Soybean and Squash have only one class in PlantVillage,
+  so the app identifies them but gives no diagnosis.
+- Unknown plants are caught only by a confidence threshold, which can fail.
+- The split groups images by visual hash; it does not guarantee leaf-level separation.
+- PlantVillage is mostly lab-style photos, so accuracy on field photos will likely be lower.
 
-- Python
-- Machine Learning
-- Deep Learning
-- CNN
-- TensorFlow / Keras
-- OpenCV
-- NumPy
-- Pandas
-- Matplotlib
-- Jupyter Notebook
-
-## 📂 Dataset
-
-PlantVillage Dataset, containing approximately 54,306 images across 14 plant species and 38 classification classes.
-
-## ⚙️ Project Workflow
-
-1. Upload a plant leaf image.
-2. Preprocess the uploaded image.
-3. Identify the plant species.
-4. Predict the plant disease or healthy condition.
-5. Generate disease-related information.
-6. Provide treatment and prevention recommendations.
-
-## 🌍 Applications
-
-- Smart Agriculture
-- Plant Health Monitoring
-- Early Disease Identification
-- Agricultural Decision Support
-- Farmer Assistance
-
-## 🚀 Future Enhancements
-
-- Multilingual AI Assistant
-- Mobile Application
-- Real-Time Camera Detection
-- Offline Disease Prediction
-- Integration with Agricultural Experts
-
-## 👨‍💻 Author
-
-**Mohammed Haneef Siddiqui**
-
-AI & Data Science | Machine Learning | Generative AI | Python
-
----
-
-⭐ If you find this project useful, consider giving it a star!
-
-## 📂 Project Structure
-
-AGROVISION-AI/
-│
-├── README.md
-├── dataset/
-├── notebooks/
-│   └── plant_disease_detection.ipynb
-├── models/
-│   └── trained_model.h5
-├── images/
-├── requirements.txt
-└── app.py
+## Still to do
+Deployment URL, field testing, Grad-CAM, multilingual and voice support, farmer feedback.
